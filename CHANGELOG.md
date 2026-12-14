@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-14
+
 ### Added
 
 - Energenie MiHome cloud integration: plugs, power-monitoring adapters and light switches of a MiHome account are discovered, switched from Gladys, and polled (the monitors report their power in watts).
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The template demonstration devices, the Open-Meteo example and their manifest entries, tests and documentation.
 
-[Unreleased]: https://github.com/gboulvin/gladys-energenie-mihome/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-energenie-mihome/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-energenie-mihome/releases/tag/v1.1.0
