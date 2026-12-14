@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Energenie MiHome integration, created from the Gladys JavaScript template.
+- Energenie MiHome cloud integration: plugs, power-monitoring adapters and light switches of a MiHome account are discovered, switched from Gladys, and polled (the monitors report their power in watts).
+- Scene trigger `plug_state_changed`, scene actions `set_plug_power` and `refresh_plugs`, dashboard widget `plugs_overview`, and a "Test the connection" button.
+- Manifest texts and documentation in English, French, German and Spanish; new cover image.
+
+### Changed
+
+- Checked `@gladysassistant/integration-sdk`: `0.16.1` is already the latest version.
+
+### Removed
+
+- The template demonstration devices, the Open-Meteo example and their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-energenie-mihome/commits/main

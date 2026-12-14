@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0b3d2e"/>
+  <circle cx="650" cy="110" r="190" fill="#14624a"/>
+  <circle cx="140" cy="470" r="150" fill="#0f5039"/>
+  <!-- UK-style plug -->
+  <g transform="translate(400 190)">
+    <rect x="-95" y="-95" width="190" height="190" rx="34" fill="#ffffff"/>
+    <rect x="-14" y="-62" width="28" height="44" rx="5" fill="#0b3d2e"/>
+    <rect x="-62" y="12" width="28" height="44" rx="5" fill="#0b3d2e"/>
+    <rect x="34" y="12" width="28" height="44" rx="5" fill="#0b3d2e"/>
+    <path d="M10 -40 L-14 0 H4 L-4 30 L24 -12 H6 Z" fill="#8ed32f"/>
+  </g>
+  <text x="400" y="385" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" font-size="68" fill="#ffffff">Energenie MiHome</text>
+  <text x="400" y="440" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#8ed32f">Gladys Assistant · Cloud</text>
+</svg>

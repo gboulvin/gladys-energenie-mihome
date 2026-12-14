@@ -1,8 +1,8 @@
 # Energenie MiHome
 
-Prises Energenie
+Control Energenie MiHome plugs and switches from Gladys, through the MiHome cloud.
 
-_Intégration Energenie MiHome pour Gladys Assistant._
+_Pilotez vos prises Energenie MiHome depuis Gladys, via le cloud MiHome._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 

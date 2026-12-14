@@ -2,7 +2,7 @@
   "name": "gladys-energenie-mihome",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Gladys Assistant external integration for Energenie MiHome plugs (MiHome cloud).",
   "type": "module",
   "main": "index.js",
   "scripts": {
