@@ -3,147 +3,202 @@
   "type": "device",
   "name": "Energenie MiHome",
   "description": {
-    "en": "Prises Energenie",
-    "fr": "Intégration Energenie MiHome pour Gladys Assistant.",
-    "de": "Energenie MiHome-Integration für Gladys Assistant.",
-    "es": "Integración de Energenie MiHome para Gladys Assistant."
+    "en": "Control Energenie MiHome plugs and switches through the MiHome cloud",
+    "fr": "Pilotez vos prises et interrupteurs Energenie MiHome via le cloud MiHome",
+    "de": "Energenie-MiHome-Steckdosen und Schalter über die MiHome-Cloud steuern",
+    "es": "Controle enchufes e interruptores Energenie MiHome mediante la nube MiHome"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-energenie-mihome:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-energenie-mihome/main/cover.png",
-  "categories": ["lighting"],
-  "transports": ["local", "cloud"],
+  "categories": ["energy"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in to your MiHome account with the e-mail you registered, and copy the API key shown in your account settings on mihome4u.co.uk.",
+        "fr": "Connectez-vous avec l'e-mail de votre compte MiHome et copiez la clé d'API affichée dans les paramètres de votre compte sur mihome4u.co.uk.",
+        "de": "Melden Sie sich mit der E-Mail Ihres MiHome-Kontos an und kopieren Sie den API-Schlüssel aus den Kontoeinstellungen auf mihome4u.co.uk.",
+        "es": "Use el correo de su cuenta MiHome y copie la clave de API que aparece en los ajustes de su cuenta en mihome4u.co.uk."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://mihome4u.co.uk/",
+          "label": {
+            "en": "MiHome account",
+            "fr": "Compte MiHome",
+            "de": "MiHome-Konto",
+            "es": "Cuenta MiHome"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "username",
+      "type": "text",
+      "label": {
+        "en": "MiHome e-mail",
+        "fr": "E-mail MiHome",
+        "de": "MiHome-E-Mail",
+        "es": "Correo de MiHome"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "e.g. name@example.com",
+        "fr": "ex. nom@exemple.fr",
+        "de": "z. B. name@beispiel.de",
+        "es": "p. ej. nombre@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "api_key",
+      "type": "secret",
+      "label": {
+        "en": "API key",
+        "fr": "Clé d'API",
+        "de": "API-Schlüssel",
+        "es": "Clave de API"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the MiHome cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud MiHome, en secondes (une minute minimum).",
+        "de": "Wie oft die MiHome-Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube MiHome, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "plug_state_changed",
+      "label": {
+        "en": "Plug switched",
+        "fr": "Prise commutée",
+        "de": "Steckdose geschaltet",
+        "es": "Enchufe conmutado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A MiHome plug changed state outside of Gladys (button, MiHome app).",
+        "fr": "Une prise MiHome a changé d'état hors de Gladys (bouton, appli MiHome).",
+        "de": "Eine MiHome-Steckdose hat außerhalb von Gladys geschaltet (Taste, MiHome-App).",
+        "es": "Un enchufe MiHome cambió de estado fuera de Gladys (botón, app MiHome)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Plug",
+            "fr": "Prise",
+            "de": "Steckdose",
+            "es": "Enchufe"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumée",
+                "de": "Ein",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteinte",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "device_name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Plug name",
+            "fr": "Nom de la prise",
+            "de": "Name der Steckdose",
+            "es": "Nombre del enchufe"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "New state (on/off)",
+            "fr": "Nouvel état (on/off)",
+            "de": "Neuer Zustand (on/off)",
+            "es": "Nuevo estado (on/off)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "set_plug_power",
+      "label": {
+        "en": "Switch a plug",
+        "fr": "Commuter une prise",
+        "de": "Steckdose schalten",
+        "es": "Conmutar un enchufe"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Turn a MiHome plug on or off, or toggle it.",
+        "fr": "Allume, éteint ou inverse une prise MiHome.",
+        "de": "Schaltet eine MiHome-Steckdose ein, aus oder um.",
+        "es": "Enciende, apaga o invierte un enchufe MiHome."
       },
       "timeout_seconds": 15,
       "fields": [
@@ -151,29 +206,115 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Plug",
+            "fr": "Prise",
+            "de": "Steckdose",
+            "es": "Enchufe"
+          },
           "required": true
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "Action",
+            "fr": "Action",
+            "de": "Aktion",
+            "es": "Acción"
+          },
+          "required": true,
+          "default": "on",
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumée",
+                "de": "Ein",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteinte",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            },
+            {
+              "value": "toggle",
+              "label": {
+                "en": "Toggle",
+                "fr": "Inverser",
+                "de": "Umschalten",
+                "es": "Invertir"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Resulting state (on/off)",
+            "fr": "État obtenu (on/off)",
+            "de": "Resultierender Zustand (on/off)",
+            "es": "Estado resultante (on/off)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_plugs",
+      "label": {
+        "en": "Refresh the plugs",
+        "fr": "Actualiser les prises",
+        "de": "Steckdosen aktualisieren",
+        "es": "Actualizar los enchufes"
+      },
+      "description": {
+        "en": "Read the MiHome cloud now instead of waiting for the next poll.",
+        "fr": "Lit le cloud MiHome maintenant sans attendre la prochaine lecture.",
+        "de": "Liest die MiHome-Cloud sofort, ohne die nächste Abfrage abzuwarten.",
+        "es": "Lee la nube MiHome ahora sin esperar a la próxima consulta."
+      },
+      "timeout_seconds": 20,
+      "outputs": [
+        {
+          "key": "count",
+          "type": "number",
+          "label": {
+            "en": "Devices found",
+            "fr": "Appareils trouvés",
+            "de": "Gefundene Geräte",
+            "es": "Dispositivos encontrados"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "plugs_overview",
+      "label": {
+        "en": "MiHome plugs",
+        "fr": "Prises MiHome",
+        "de": "MiHome-Steckdosen",
+        "es": "Enchufes MiHome"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "State of every MiHome plug, with shortcuts to turn all off or refresh.",
+        "fr": "État de chaque prise MiHome, avec raccourcis pour tout éteindre ou actualiser.",
+        "de": "Zustand jeder MiHome-Steckdose, mit Kurzbefehlen zum Ausschalten und Aktualisieren.",
+        "es": "Estado de cada enchufe MiHome, con accesos para apagar todo o actualizar."
+      },
+      "icon": "zap",
+      "action_timeout_seconds": 20
     }
   ]
 }
